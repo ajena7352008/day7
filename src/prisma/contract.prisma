@@ -1,0 +1,28 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      Varchar(100)
+  email     Varchar(150) @unique
+  password  Varchar(255)
+  createdAt TimestampJsDate(6) @default(now()) @map("created_at")
+  notes     Note[]
+
+  @@map("users")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  title     Varchar(200)
+  content   Text?
+  userId    Int      @map("user_id")
+  createdAt TimestampJsDate(6) @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notes")
+}
